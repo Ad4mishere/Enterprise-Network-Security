@@ -31,12 +31,14 @@ The project aims to demonstrate the ability to:
 
 ## Architecture Overview
 ```text
-Internet
-|
-[OPNsense Firewall]
-|
+            
+            Internet
+                |
+        [OPNsense Firewall]
+                |
 
-| | | | |
+
+    |      |     |    |     |
 Clients Servers DMZ Guest (Mgmt)
 ```
 

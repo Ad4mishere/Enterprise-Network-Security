@@ -61,7 +61,7 @@ The network is divided into distinct zones based on trust level:
 | Servers  | 192.168.1.0/24     | High       | Identity and core services |
 | Clients  | 192.168.10.0/24    | Medium     | User endpoints |
 | DMZ      | 192.168.20.0/24    | Low        | Public-facing services |
-| Guest    | 192.168.50.0/24    | Untrusted  | Isolated network |
+| Guest    | 192.168.33.0/24    | Untrusted  | Isolated network |
 
 ---
 

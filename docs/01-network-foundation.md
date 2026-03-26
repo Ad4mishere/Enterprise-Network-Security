@@ -31,7 +31,7 @@ The environment is divided into multiple subnets:
 | Servers  | 192.168.1.0/24     | Domain Controllers and core services |
 | Clients  | 192.168.10.0/24    | User endpoints |
 | DMZ      | 192.168.20.0/24    | Public-facing services |
-| Guest    | 192.168.50.0/24    | Untrusted network |
+| Guest    | 192.168.33.0/24    | Untrusted network |
 
 Each network is isolated and mapped to a dedicated interface on the firewall.
 
@@ -47,7 +47,7 @@ Each network is assigned to a dedicated interface on the firewall:
 - Servers → 192.168.1.0/24  
 - Clients → 192.168.10.0/24  
 - DMZ → 192.168.20.0/24  
-- Guest → 192.168.50.0/24  
+- Guest → 192.168.33.0/24  
 
 The firewall acts as the default gateway for each subnet.
 
@@ -95,7 +95,7 @@ Each subnet uses the firewall interface as its default gateway:
 | Servers | 192.168.1.1 |
 | Clients | 192.168.10.1 |
 | DMZ     | 192.168.20.1 |
-| Guest   | 192.168.50.1 |
+| Guest   | 192.168.33.1 |
 
 This ensures all traffic between networks is routed through the firewall.
 

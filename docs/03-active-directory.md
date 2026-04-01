@@ -238,6 +238,143 @@ The next phase focuses on integrating DHCP and ensuring proper IP assignment acr
 
 ---
 
+## Implementation Notes
+
+### Domain Controller Deployment
+
+Two Domain Controllers were deployed to provide redundancy and improve availability of identity services.
+
+The servers were configured with static IP addresses:
+
+- DC1: 192.168.1.10  
+- DC2: 192.168.1.11  
+
+Both Domain Controllers are located in the Servers network (192.168.1.0/24), which is connected to the firewall interface (192.168.1.1).
+
+This ensures that all identity-related traffic remains within a controlled and trusted network segment.
+
+---
+
+### Forest and Domain Configuration
+
+Active Directory was initially deployed on DC1, where a new forest and domain were created:
+
+- Domain name: lab.local  
+
+DC2 was then joined to the domain and promoted to a Domain Controller.
+
+This process ensures:
+
+- replication of directory data  
+- redundancy of authentication services  
+- improved resilience in case of failure  
+
+---
+
+### Domain Controller Integration
+
+Before joining DC2 to the domain:
+
+- a static IP address was configured  
+- DNS was set to point to DC1  
+
+DC2 was first joined to the domain as a member server, and then promoted to a Domain Controller.
+
+This approach follows standard deployment practices for multi-DC environments.
+
+---
+
+### DNS Configuration
+
+DNS was installed and configured on both Domain Controllers.
+
+Each Domain Controller is configured to use:
+
+- itself (loopback or local DNS)  
+- the other Domain Controller as secondary DNS  
+
+All domain-joined systems are configured to use Domain Controllers as their DNS servers.
+
+This is critical for:
+
+- domain discovery  
+- authentication  
+- service location  
+
+---
+
+### DHCP Role Placement
+
+The Domain Controllers were also configured to host DHCP services.
+
+This allows:
+
+- centralized IP address management  
+- integration between DHCP and DNS  
+- alignment with enterprise design practices  
+
+---
+
+### Administrative Accounts
+
+An additional administrative account was created alongside the default administrator account.
+
+This follows best practices by:
+
+- avoiding reliance on a single privileged account  
+- enabling better account management and auditing  
+
+---
+
+### Client Integration
+
+A Windows client was deployed in the Clients network (192.168.10.0/24).
+
+The client was configured with:
+
+- correct network settings  
+- DNS pointing to the Domain Controller  
+
+The system was then joined to the domain (lab.local).
+
+---
+
+### User and Computer Management
+
+A user account was created in Active Directory Users and Computers.
+
+This allows:
+
+- centralized user management  
+- application of Group Policies  
+- controlled access to domain resources  
+
+The client system successfully authenticated using domain credentials, confirming correct integration.
+
+---
+
+### Network Dependencies Observed
+
+During implementation, several critical dependencies were identified:
+
+- Domain join requires correct DNS configuration  
+- Domain Controllers must be reachable from the client network  
+- Firewall rules must allow required AD-related traffic  
+
+Temporary permissive firewall rules were used during initial setup to simplify troubleshooting and confirm functionality.
+
+---
+
+## Key Observations
+
+- Active Directory is highly dependent on DNS  
+- Incorrect DNS configuration results in immediate failure of domain functionality  
+- Redundancy through multiple Domain Controllers improves reliability  
+- Firewall configuration directly impacts identity services  
+- Proper network design is essential for stable AD operation  
+
+---
+
 ## Summary
 
 This phase establishes:

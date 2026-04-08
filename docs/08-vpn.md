@@ -84,6 +84,7 @@ Once connected via VPN:
 ## Firewall Rule Design (VPN Interface)
 
 Firewall rules were applied on the VPN interface (Homedevice).
+Access can be further restricted to specific services if required.
 
 ---
 
@@ -185,7 +186,7 @@ The VPN client is NOT allowed:
 
 ---
 
-## Tunnel Behavior (Important Concept)
+## Tunnel Behavior
 
 The VPN is configured to allow routing into internal networks.
 

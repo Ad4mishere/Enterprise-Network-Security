@@ -147,7 +147,7 @@ Test-NetConnection 192.168.10.201 -Port 445
 
 - TcpTestSucceeded: False  
 
-![VPN Blocked Internal](../Images/testnetconnection-vpn-fail.png)
+![VPN Blocked Internal](../Images/testnetconnect-vpn-fail.png)
 
 ---
 

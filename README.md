@@ -1,10 +1,10 @@
-# 🔐 Enterprise Network Security Lab
+# Enterprise Network Security Lab
 
 ![Topology](Images/enterprise-network-lab-picture.png)
 
 ---
 
-## 🎯 Purpose
+## Purpose
 
 This project demonstrates the design and implementation of a **segmented enterprise-style network** with:
 
@@ -19,7 +19,7 @@ The goal is to simulate how real-world infrastructure is built, secured, and val
 
 ---
 
-## 🧠 Architecture Overview
+## Architecture Overview
 
 The environment is built around a **central firewall (OPNsense)** that enforces all communication between networks.
 
@@ -35,7 +35,7 @@ The environment is built around a **central firewall (OPNsense)** that enforces 
 
 ---
 
-## 🔐 Security Model
+## Security Model
 
 The environment follows a **layered security approach**:
 
@@ -91,7 +91,7 @@ The environment follows a **layered security approach**:
 
 ---
 
-## 🌐 Network Design
+## Network Design
 
 The network is fully segmented and routed through the firewall.
 
@@ -99,7 +99,7 @@ The network is fully segmented and routed through the firewall.
 
 ---
 
-## 🔀 Segmentation Strategy
+## Segmentation Strategy
 
 - Guest → Internal ❌ Blocked  
 - DMZ → Internal ❌ Blocked  
@@ -110,7 +110,7 @@ The network is fully segmented and routed through the firewall.
 
 ---
 
-## 🌍 DMZ Design
+## DMZ Design
 
 - Public-facing web server
 - Strict isolation from internal networks
@@ -120,7 +120,7 @@ The network is fully segmented and routed through the firewall.
 
 ---
 
-## 📡 DHCP & DNS
+## DHCP & DNS
 
 - DHCP centralized on Domain Controller
 - DHCP Relay via firewall
@@ -131,7 +131,7 @@ The network is fully segmented and routed through the firewall.
 
 ---
 
-## 🧪 Validation
+## Validation
 
 All security controls were tested and verified using:
 
@@ -146,7 +146,7 @@ All security controls were tested and verified using:
 
 ---
 
-## 🛡️ Key Security Features
+## Key Security Features
 
 - ✔ Network segmentation (zone-based)
 - ✔ Default deny firewall model
@@ -159,7 +159,7 @@ All security controls were tested and verified using:
 
 ---
 
-## 🔥 Key Insight
+## Key Insight
 
 A critical observation from this lab:
 
@@ -173,7 +173,7 @@ This reflects real-world enterprise behavior.
 
 ---
 
-## 🧠 Design Principles
+## Design Principles
 
 - **Segmentation** → isolate systems by trust  
 - **Default Deny** → block everything by default  
@@ -185,7 +185,7 @@ This reflects real-world enterprise behavior.
 
 ---
 
-## 📁 Project Structure
+## Project Structure
 
 
 .
@@ -210,7 +210,7 @@ This reflects real-world enterprise behavior.
 
 ---
 
-## 💥 Final Result
+## Final Result
 
 This lab demonstrates a **realistic enterprise security architecture** where:
 
@@ -223,7 +223,7 @@ This lab demonstrates a **realistic enterprise security architecture** where:
 
 ---
 
-## 🧠 Conclusion
+## Conclusion
 
 This is not a simple lab.
 

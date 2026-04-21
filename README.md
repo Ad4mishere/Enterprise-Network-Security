@@ -1,258 +1,237 @@
-# Enterprise Network Security Lab  
-OPNsense | Active Directory | Segmentation | Firewall Enforcement
+# 🔐 Enterprise Network Security Lab
+
+![Topology](diagrams/topology.png)
 
 ---
 
-## Overview
+## 🎯 Purpose
 
-This project simulates a segmented enterprise network environment with a focus on network security, traffic control, and identity integration.
+This project demonstrates the design and implementation of a **segmented enterprise-style network** with:
 
-The objective is not only to configure infrastructure, but to demonstrate a clear understanding of how network traffic flows, how it is controlled, and how security is enforced and validated in a realistic environment.
+- Centralized identity (Active Directory)
+- Strict firewall enforcement
+- Network segmentation based on trust levels
+- Endpoint hardening using Group Policy
+- Secure remote access via VPN
+- Network-level detection using IDS (Suricata)
 
-The lab reflects a practical, production-like setup where security is built into the architecture rather than added as an afterthought.
-
----
-
-## Objectives
-
-The project aims to demonstrate the ability to:
-
-- Design a segmented network with clearly defined trust boundaries  
-- Implement centralized identity using Active Directory  
-- Configure DNS and DHCP according to enterprise practices  
-- Control and restrict traffic using firewall rules  
-- Securely expose services through a dedicated DMZ  
-- Apply endpoint hardening using Group Policy  
-- Detect and observe network activity using IDS/IPS  
-- Validate security controls through structured testing  
-- Document decisions, trade-offs, and results in a clear and reproducible way  
+The goal is to simulate how real-world infrastructure is built, secured, and validated.
 
 ---
 
-## Architecture Overview
-```text
-            
-            Internet
-                |
-        [OPNsense Firewall]
-                |
+## 🧠 Architecture Overview
 
+The environment is built around a **central firewall (OPNsense)** that enforces all communication between networks.
 
-    |      |     |    |     |
-Clients Servers DMZ Guest (Mgmt)
-```
+### Network Zones
 
----
-
-## Network Design
-
-| Zone     | Subnet              | Purpose |
-|----------|--------------------|--------|
-| Servers  | 192.168.1.0/24     | Domain Controllers and core services |
-| Clients  | 192.168.10.0/24    | User endpoints |
-| DMZ      | 192.168.20.0/24    | Public-facing services |
-| Guest    | 192.168.50.0/24    | Untrusted network |
+| Zone     | Subnet              | Trust Level |
+|----------|--------------------|------------|
+| Servers  | 192.168.1.0/24     | High       |
+| Clients  | 192.168.10.0/24    | Medium     |
+| DMZ      | 192.168.20.0/24    | Low        |
+| Guest    | 192.168.33.0/24    | Untrusted  |
+| VPN      | 10.10.10.0/24      | Controlled |
 
 ---
 
-## Design Principles
+## 🔐 Security Model
 
-The environment is built around the following principles:
+The environment follows a **layered security approach**:
 
-- Segmentation  
-  Networks are separated based on trust level to reduce attack surface and prevent lateral movement.
+### 1. Network Layer (Firewall)
 
-- Default Deny  
-  All traffic is blocked unless explicitly allowed.
+- Default deny
+- Zone-based access control
+- Strict port-based rules
+- DMZ isolation
 
-- Least Privilege  
-  Only required communication between systems is permitted.
-
-- Centralized Control  
-  All routing and traffic enforcement is handled by the firewall.
-
-- Separation of Concerns  
-  The firewall handles traffic control, while Active Directory provides identity, DNS, and DHCP.
+👉 See: [`02-firewall-architecture.md`](docs/02-firewall-architecture.md)
 
 ---
 
-## Infrastructure Components
+### 2. Identity Layer (Active Directory)
 
-### Firewall
+- Centralized authentication
+- AD-integrated DNS
+- Redundant Domain Controllers
 
-OPNsense is used as the central routing and security control point.
-
-Responsibilities:
-
-- Inter-network routing  
-- Firewall rule enforcement  
-- NAT and internet access  
-- Traffic visibility  
+👉 See: [`03-active-directory.md`](docs/03-active-directory.md)
 
 ---
 
-### Active Directory
+### 3. Endpoint Layer (GPO Hardening)
 
-Domain: `lab.local`
+- Windows Firewall (host-based segmentation)
+- NTLM / LDAP / LSASS hardening
+- Defender (AV + ASR)
+- Advanced audit logging
 
-| Server | IP | Role |
-|--------|----|-----|
-| DC1 | 192.168.1.10 | AD DS, DNS, DHCP |
-| DC2 | 192.168.1.11 | AD DS, DNS |
-
-Responsibilities:
-
-- Authentication and authorization  
-- DNS resolution  
-- Centralized DHCP  
+👉 See: [`06-gpo-hardening.md`](docs/06-gpo-hardening.md)
 
 ---
 
-### Clients
+### 4. Remote Access (VPN)
 
-- Domain-joined Windows client  
-- Receives IP configuration via DHCP  
-- Uses Domain Controllers for DNS  
+- WireGuard VPN
+- Controlled access to internal networks
+- Firewall-restricted trust model
 
----
-
-### DMZ
-
-- Linux server placed in isolated network  
-- Hosts a web service (Nginx)  
-- Exposed externally via port forwarding  
-
-Security model:
-
-- Internet → DMZ: allowed (HTTP/HTTPS only)  
-- DMZ → Internal: blocked  
+👉 See: [`08-vpn.md`](docs/08-vpn.md)
 
 ---
 
-### Guest Network
+### 5. Detection Layer (IDS)
 
-- Represents an untrusted network  
-- Internet access allowed  
-- No access to internal systems  
+- Suricata on WAN + DMZ
+- ET Open ruleset
+- Alert-based monitoring
 
----
-
-## Core Implementation
-
-### Networking
-
-- Segmented networks implemented using separate subnets  
-- Routing centralized through the firewall  
-- No implicit trust between zones  
+👉 See: [`09-ids-ips.md`](docs/09-ids-ips.md)
 
 ---
 
-### DHCP and DNS
+## 🌐 Network Design
 
-- DHCP hosted on Domain Controller  
-- DHCP relay configured on firewall  
-- DNS fully integrated with Active Directory  
+The network is fully segmented and routed through the firewall.
 
-Key rule:
-
-All domain-joined systems use Domain Controllers for DNS.
+👉 See: [`01-network-foundation.md`](docs/01-network-foundation.md) :contentReference[oaicite:0]{index=0}
 
 ---
 
-### Firewall Enforcement
+## 🔀 Segmentation Strategy
 
-- Default deny policy on all interfaces  
-- Explicit allow rules for required services only  
+- Guest → Internal ❌ Blocked  
+- DMZ → Internal ❌ Blocked  
+- Clients → Servers ✅ Only required ports  
+- Internet → DMZ ✅ HTTP/HTTPS only  
 
-Examples:
-
-- Clients → Domain Controllers (DNS, Kerberos, LDAP, SMB)  
-- Guest → Internal networks: blocked  
-- DMZ → Internal networks: blocked  
-- Internet → DMZ: limited to HTTP/HTTPS  
+👉 See: [`05-segmentation.md`](docs/05-segmentation.md) :contentReference[oaicite:1]{index=1}
 
 ---
 
-### Active Directory Hardening
+## 🌍 DMZ Design
 
-Group Policy is used to enforce security controls:
+- Public-facing web server
+- Strict isolation from internal networks
+- Controlled outbound traffic
 
-- Password and account lockout policies  
-- SMBv1 disabled  
-- NTLM restricted  
-- Windows Firewall enabled  
-- Microsoft Defender configured  
-- Audit logging enabled  
+👉 See: [`07-dmz.md`](docs/07-dmz.md) :contentReference[oaicite:2]{index=2}
 
 ---
 
-### IDS / IPS
+## 📡 DHCP & DNS
 
-Suricata is used for network-based detection.
+- DHCP centralized on Domain Controller
+- DHCP Relay via firewall
+- AD-integrated DNS for internal systems
+- Unbound DNS for guest/VPN
 
-- Deployed at the network edge  
-- Monitors traffic for suspicious activity  
-- Generates alerts for analysis  
-
----
-
-## Validation Strategy
-
-The environment is validated through structured testing to confirm both functionality and security enforcement.
-
-Examples:
-
-- DHCP assignment from Domain Controller  
-- Successful domain join  
-- DNS resolution through Active Directory  
-- Internet access via firewall  
-- Blocked access from Guest to internal networks  
-- Enforcement of firewall rules  
-- IDS alert generation  
-
-Each validation includes expected behavior and supporting evidence such as logs or screenshots.
+👉 See: [`04-dhcp-dns.md`](docs/04-dhcp-dns.md) :contentReference[oaicite:3]{index=3}
 
 ---
 
-## Documentation
+## 🧪 Validation
 
-Detailed implementation and analysis are documented in the `/docs` directory.
+All security controls were tested and verified using:
 
-Each section follows a consistent structure:
+- Network scans (blocked)
+- Firewall connectivity tests
+- GPO verification
+- Event logging
+- VPN access validation
+- IDS alert generation
 
-- Purpose  
-- Implementation  
-- Design considerations  
-- Validation  
-
----
-
-## Design Decisions
-
-Key design decisions are documented throughout the project, including:
-
-- Use of centralized firewall for routing and control  
-- Segmentation strategy and trust boundaries  
-- Placement of public services in a DMZ  
-- Use of Active Directory for DNS and DHCP  
-- Trade-offs between usability and security  
+👉 See: [`10-validation.md`](docs/10-validation.md) :contentReference[oaicite:4]{index=4}
 
 ---
 
-## Key Takeaways
+## 🛡️ Key Security Features
 
-This project demonstrates:
-
-- Understanding of network segmentation and traffic flow  
-- Ability to design and enforce firewall policies  
-- Integration of identity with network infrastructure  
-- Practical application of security principles  
-- Ability to validate and prove security controls  
-- Clear and structured technical documentation  
+- ✔ Network segmentation (zone-based)
+- ✔ Default deny firewall model
+- ✔ Least privilege communication
+- ✔ Host-based firewall enforcement
+- ✔ Credential protection (LSASS, NTLM restrictions)
+- ✔ Centralized logging and audit visibility
+- ✔ Controlled VPN access (not fully trusted)
+- ✔ IDS monitoring (Suricata)
 
 ---
 
-## Disclaimer
+## 🔥 Key Insight
 
-This project is intended for educational and portfolio purposes only.  
-All activities are performed in a controlled lab environment.
+A critical observation from this lab:
+
+> Most attacks are stopped **before they even reach the target**
+
+- Firewall blocks unauthorized traffic
+- GPO prevents lateral movement
+- IDS monitors only allowed traffic
+
+This reflects real-world enterprise behavior.
+
+---
+
+## 🧠 Design Principles
+
+- **Segmentation** → isolate systems by trust  
+- **Default Deny** → block everything by default  
+- **Least Privilege** → allow only required traffic  
+- **Defense in Depth** → multiple security layers  
+- **Centralized Control** → firewall enforces all traffic  
+
+👉 See: [`00-design.md`](docs/00-design.md) :contentReference[oaicite:5]{index=5}
+
+---
+
+## 📁 Project Structure
+
+
+.
+├── diagrams/
+│ └── topology.png
+│
+├── docs/
+│ ├── 00-design.md
+│ ├── 01-network-foundation.md
+│ ├── 02-firewall-architecture.md
+│ ├── 03-active-directory.md
+│ ├── 04-dhcp-dns.md
+│ ├── 05-segmentation.md
+│ ├── 06-gpo-hardening.md
+│ ├── 07-dmz.md
+│ ├── 08-vpn.md
+│ ├── 09-ids-ips.md
+│ └── 10-validation.md
+│
+└── Images/
+
+
+---
+
+## 💥 Final Result
+
+This lab demonstrates a **realistic enterprise security architecture** where:
+
+- Traffic is strictly controlled  
+- Systems are isolated by trust level  
+- Identity is centralized  
+- Endpoints are hardened  
+- Remote access is controlled  
+- Detection is in place  
+
+---
+
+## 🧠 Conclusion
+
+This is not a simple lab.
+
+It demonstrates:
+
+- Architectural thinking  
+- Security-first design  
+- Real-world network behavior  
+- Verifiable enforcement (not just configuration)
+
+👉 The result is a **complete layered security environment**.

@@ -1,6 +1,6 @@
 # 🔐 Enterprise Network Security Lab
 
-![Topology](diagrams/topology.png)
+![Topology](Images/enterprise-network-lab-picture.png)
 
 ---
 

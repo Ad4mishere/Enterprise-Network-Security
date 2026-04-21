@@ -188,7 +188,7 @@ This reflects real-world enterprise behavior.
 ## Project Structure
 
 
-.
+---
 ├── diagrams/
 │ └── topology.png
 │

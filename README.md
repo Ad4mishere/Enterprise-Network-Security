@@ -95,7 +95,7 @@ The environment follows a **layered security approach**:
 
 The network is fully segmented and routed through the firewall.
 
-👉 See: [`01-network-foundation.md`](docs/01-network-foundation.md) :contentReference[oaicite:0]{index=0}
+👉 See: [`01-network-foundation.md`](docs/01-network-foundation.md)
 
 ---
 
@@ -106,7 +106,7 @@ The network is fully segmented and routed through the firewall.
 - Clients → Servers ✅ Only required ports  
 - Internet → DMZ ✅ HTTP/HTTPS only  
 
-👉 See: [`05-segmentation.md`](docs/05-segmentation.md) :contentReference[oaicite:1]{index=1}
+👉 See: [`05-segmentation.md`](docs/05-segmentation.md)
 
 ---
 
@@ -116,8 +116,7 @@ The network is fully segmented and routed through the firewall.
 - Strict isolation from internal networks
 - Controlled outbound traffic
 
-👉 See: [`07-dmz.md`](docs/07-dmz.md) :contentReference[oaicite:2]{index=2}
-
+👉 See: [`07-dmz.md`](docs/07-dmz.md)
 ---
 
 ## DHCP & DNS
@@ -127,7 +126,7 @@ The network is fully segmented and routed through the firewall.
 - AD-integrated DNS for internal systems
 - Unbound DNS for guest/VPN
 
-👉 See: [`04-dhcp-dns.md`](docs/04-dhcp-dns.md) :contentReference[oaicite:3]{index=3}
+👉 See: [`04-dhcp-dns.md`](docs/04-dhcp-dns.md)
 
 ---
 
@@ -142,7 +141,7 @@ All security controls were tested and verified using:
 - VPN access validation
 - IDS alert generation
 
-👉 See: [`10-validation.md`](docs/10-validation.md) :contentReference[oaicite:4]{index=4}
+👉 See: [`10-validation.md`](docs/10-validation.md)
 
 ---
 
@@ -181,7 +180,7 @@ This reflects real-world enterprise behavior.
 - **Defense in Depth** → multiple security layers  
 - **Centralized Control** → firewall enforces all traffic  
 
-👉 See: [`00-design.md`](docs/00-design.md) :contentReference[oaicite:5]{index=5}
+👉 See: [`00-design.md`](docs/00-design.md)
 
 ---
 
@@ -220,19 +219,4 @@ This lab demonstrates a **realistic enterprise security architecture** where:
 - Identity is centralized  
 - Endpoints are hardened  
 - Remote access is controlled  
-- Detection is in place  
-
----
-
-## Conclusion
-
-This is not a simple lab.
-
-It demonstrates:
-
-- Architectural thinking  
-- Security-first design  
-- Real-world network behavior  
-- Verifiable enforcement (not just configuration)
-
-👉 The result is a **complete layered security environment**.
+- Detection is in place

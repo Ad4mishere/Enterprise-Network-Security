@@ -188,7 +188,8 @@ This reflects real-world enterprise behavior.
 ## Project Structure
 
 
----
+```text
+
 ├── diagrams/
 │ └── topology.png
 │
@@ -206,7 +207,7 @@ This reflects real-world enterprise behavior.
 │ └── 10-validation.md
 │
 └── Images/
-
+```
 
 ---
 

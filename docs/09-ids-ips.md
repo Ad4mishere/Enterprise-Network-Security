@@ -151,7 +151,7 @@ They confirm that:
 
 ---
 
-## Key Observation – Prevention vs Detection
+## Key Observation - Prevention vs Detection
 
 A critical observation during testing:
 

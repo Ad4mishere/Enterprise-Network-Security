@@ -42,10 +42,10 @@ This ensures that no unintended communication is possible between systems.
 
 Traffic control is based on the following zones:
 
-- Clients – user devices with limited access  
-- Servers – critical infrastructure (Domain Controllers)  
-- DMZ – public-facing systems  
-- Guest – untrusted network  
+- Clients - user devices with limited access  
+- Servers - critical infrastructure (Domain Controllers)  
+- DMZ - public-facing systems  
+- Guest - untrusted network  
 
 Each zone represents a different trust level and is treated accordingly.
 

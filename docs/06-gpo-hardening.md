@@ -44,7 +44,7 @@ Used exclusively for identity-related controls:
 
 ---
 
-### 2. Security Hardening – Clients
+### 2. Security Hardening - Clients
 
 **Scope:** Clients OU  
 
@@ -58,7 +58,7 @@ Responsible for endpoint protection and system hardening:
 
 ---
 
-### 3. Audit Policy – Clients
+### 3. Audit Policy - Clients
 
 **Scope:** Clients OU  
 
@@ -70,7 +70,7 @@ Responsible for centralized logging:
 
 ---
 
-### 4. Windows Defender – Clients
+### 4. Windows Defender - Clients
 
 **Scope:** Clients OU  
 
@@ -87,9 +87,9 @@ Responsible for endpoint security:
 The following GPOs were linked based on system role:
 
 - Default Domain Policy → Domain Root  
-- Security Hardening – Clients → Clients OU  
-- Audit Policy – Clients → Clients OU  
-- Windows Defender – Clients → Clients OU  
+- Security Hardening - Clients → Clients OU  
+- Audit Policy - Clients → Clients OU  
+- Windows Defender - Clients → Clients OU  
 
 This ensures policies are applied only to intended systems and prevents configuration conflicts.
 
@@ -214,7 +214,7 @@ ANY
 
 to:
 
-Domain Controllers (192.168.1.10–11)
+Domain Controllers (192.168.1.10-11)
 
 ---
 

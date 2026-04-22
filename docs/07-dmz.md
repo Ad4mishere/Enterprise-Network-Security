@@ -27,10 +27,10 @@ A Linux-based server was deployed within the DMZ to simulate a public-facing ser
 
 The DMZ is built on the following principles:
 
-- **Isolation** – No direct access to internal networks  
-- **Controlled exposure** – Only required services are exposed externally  
-- **Least privilege** – Only necessary communication is allowed  
-- **Defense in depth** – Multiple layers of control are enforced  
+- **Isolation** - No direct access to internal networks  
+- **Controlled exposure** - Only required services are exposed externally  
+- **Least privilege** - Only necessary communication is allowed  
+- **Defense in depth** - Multiple layers of control are enforced  
 
 ---
 

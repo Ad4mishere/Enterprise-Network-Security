@@ -47,10 +47,10 @@ All network communication between systems passes through the firewall, ensuring 
 
 The network is divided into distinct zones based on trust level:
 
-- Clients – user devices with controlled access  
-- Servers – critical infrastructure (Domain Controllers)  
-- DMZ – public-facing services  
-- Guest – untrusted network  
+- Clients - user devices with controlled access  
+- Servers - critical infrastructure (Domain Controllers)  
+- DMZ - public-facing services  
+- Guest - untrusted network  
 
 ---
 

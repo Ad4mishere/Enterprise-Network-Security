@@ -109,7 +109,7 @@ Security logs verified via Event Viewer:
 
 ## VPN Access Control
 
-### Test – VPN Connection
+### Test - VPN Connection
 
 ```powershell
 ipconfig
@@ -123,7 +123,7 @@ ipconfig
 
 ---
 
-### Test – Internet Access via VPN
+### Test - Internet Access via VPN
 
 ```powershell
 Test-NetConnection google.com -Port 443
@@ -137,7 +137,7 @@ Test-NetConnection google.com -Port 443
 
 ---
 
-### Test – Internal Access Restriction
+### Test - Internal Access Restriction
 
 ```powershell
 Test-NetConnection 192.168.10.201 -Port 445
@@ -190,7 +190,7 @@ Alerts generated:
 
 ---
 
-## Key Observation – Layered Security
+## Key Observation - Layered Security
 
 A critical result of validation:
 

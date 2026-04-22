@@ -86,7 +86,7 @@ This allows centralized DHCP management while maintaining segmentation.
 A DHCP scope was defined for the client network:
 
 - Network: 192.168.10.0/24  
-- Lease range: 192.168.10.100 – 192.168.10.200  
+- Lease range: 192.168.10.100 - 192.168.10.200  
 
 Configured options:
 
@@ -256,7 +256,7 @@ After validation, DHCP was migrated to the Domain Controller.
 A DHCP scope was configured:
 
 - Network: 192.168.10.0/24  
-- Lease range: 192.168.10.100 – 192.168.10.200  
+- Lease range: 192.168.10.100 - 192.168.10.200  
 - Gateway: 192.168.10.1  
 - DNS: 192.168.1.10  
 
@@ -275,7 +275,7 @@ Configuration:
 
 DHCP is provided by the firewall:
 
-- Lease range: 192.168.33.50 – 192.168.33.100  
+- Lease range: 192.168.33.50 - 192.168.33.100  
 - Gateway: 192.168.33.1  
 - DNS: Firewall (Unbound)  
 
